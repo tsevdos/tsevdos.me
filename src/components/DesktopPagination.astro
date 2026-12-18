@@ -42,7 +42,9 @@ const isLastPage = totalPosts <= POSTS_PER_PAGE || Math.ceil(totalPosts / POSTS_
         </svg>
       </a>
     ) : (
-      <span class="-mr-px inline-flex items-center justify-center gap-2 rounded-l-lg border border-gray-200 px-4 py-2 leading-6 font-semibold bg-gray-100 text-gray-400 cursor-not-allowed dark:border-gray-700 dark:bg-gray-800/50 dark:text-gray-600">
+      <span
+        class="-mr-px inline-flex items-center justify-center gap-2 rounded-l-lg border border-gray-200 px-4 py-2 leading-6 font-semibold bg-gray-100 text-gray-400 cursor-not-allowed dark:border-gray-700 dark:bg-gray-800/50 dark:text-gray-600"
+      >
         <svg
           class="hi-mini hi-chevron-left -mx-1.5 inline-block size-5"
           xmlns="http://www.w3.org/2000/svg"
@@ -61,7 +63,9 @@ const isLastPage = totalPosts <= POSTS_PER_PAGE || Math.ceil(totalPosts / POSTS_
 
     {noOfPagesArr.map((num) =>
       num === currentPage ? (
-        <span class="-mr-px inline-flex items-center justify-center gap-2 border border-gray-200 px-4 py-2 leading-6 font-semibold bg-gray-100 text-gray-600 dark:border-gray-700 dark:bg-gray-700/75 dark:text-gray-400">
+        <span
+          class="-mr-px inline-flex items-center justify-center gap-2 border border-gray-200 px-4 py-2 leading-6 font-semibold bg-gray-100 text-gray-600 dark:border-gray-700 dark:bg-gray-700/75 dark:text-gray-400"
+        >
           {num}
         </span>
       ) : (
@@ -94,7 +98,9 @@ const isLastPage = totalPosts <= POSTS_PER_PAGE || Math.ceil(totalPosts / POSTS_
         </svg>
       </a>
     ) : (
-      <span class="inline-flex items-center justify-center gap-2 rounded-r-lg border border-gray-200 px-4 py-2 leading-6 font-semibold bg-gray-100 text-gray-400 cursor-not-allowed dark:border-gray-700 dark:bg-gray-800/50 dark:text-gray-600">
+      <span
+        class="inline-flex items-center justify-center gap-2 rounded-r-lg border border-gray-200 px-4 py-2 leading-6 font-semibold bg-gray-100 text-gray-400 cursor-not-allowed dark:border-gray-700 dark:bg-gray-800/50 dark:text-gray-600"
+      >
         <svg
           class="hi-mini hi-chevron-right -mx-1.5 inline-block size-5"
           xmlns="http://www.w3.org/2000/svg"

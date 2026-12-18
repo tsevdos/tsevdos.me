@@ -31,21 +31,19 @@ const { href } = Astro.url;
     <!-- Talks  -->
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-8">
       {talksWithExcerpts.map(
-        ({ id, excerpt, data: { title, type, eventLink, date, event, video, image, slidesLink } }) => (
-          <Talk
-            id={id}
-            title={title}
-            type={type}
-            date={date}
-            event={event}
-            eventLink={eventLink}
-            video={video}
-            image={image}
-            slidesLink={slidesLink}
-          >
-            <p>{excerpt}...</p>
-          </Talk>
-        ),
+        ({ id, excerpt, data: { title, type, eventLink, date, event, video, image, slidesLink } }) => <Talk
+          id={id}
+          title={title}
+          type={type}
+          date={date}
+          event={event}
+          eventLink={eventLink}
+          video={video}
+          image={image}
+          slidesLink={slidesLink}
+        >
+          <p>{excerpt}...</p>
+        </Talk>,
       )}
     </div>
     <!-- END Talks  -->

@@ -30,11 +30,16 @@ const { href } = Astro.url;
 
     <!-- Projects  -->
     <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
-      {projectsWithContent.map(({ Content, data: { title, type, homepage, repo, status, image } }) => (
-        <Project title={title} type={type} image={image} homepage={homepage} repo={repo} status={status}>
-          <Content />
-        </Project>
-      ))}
+      {projectsWithContent.map(({ Content, data: { title, type, homepage, repo, status, image } }) => <Project
+        title={title}
+        type={type}
+        image={image}
+        homepage={homepage}
+        repo={repo}
+        status={status}
+      >
+        <Content />
+      </Project>)}
     </div>
   </div>
 

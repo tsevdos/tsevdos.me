@@ -19,7 +19,9 @@ const imageModule = (thumbKey ? images[thumbKey] : undefined) ?? images["../asse
 const ImageThumb = (await imageModule()).default;
 ---
 
-<article class="group relative flex flex-col overflow-hidden rounded-lg bg-white shadow-md hover:shadow-xl transition-all duration-300 ease-out hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:scale-100 dark:bg-gray-800 h-full">
+<article
+  class="group relative flex flex-col overflow-hidden rounded-lg bg-white shadow-md hover:shadow-xl transition-all duration-300 ease-out hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:scale-100 dark:bg-gray-800 h-full"
+>
   <div class="relative block w-full overflow-hidden aspect-video">
     <Image
       src={ImageThumb}
@@ -46,10 +48,7 @@ const ImageThumb = (await imageModule()).default;
       </a>
     </h3>
     <p class="mb-4 text-sm md:text-base text-gray-600 dark:text-gray-400">
-      <time datetime={date} class="font-semibold">
-        {getFormattedDate(date)}
-      </time>{" "}
-      · {readingTime} min read
+      <time datetime={date} class="font-semibold"> {getFormattedDate(date)} </time>{" "} · {readingTime} min read
     </p>
     <p class="mb-6 text-base leading-relaxed text-gray-600 dark:text-gray-400 grow">{excerpt}...</p>
     <div
