@@ -4,5 +4,8 @@
   "tabWidth": 2,
   "singleQuote": false,
   "trailingComma": "all",
-  "arrowParens": "always"
+  "arrowParens": "always",
+  "astro": {
+    "compressHTML": "html"
+  }
 }

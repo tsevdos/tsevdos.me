@@ -5,12 +5,7 @@ import Footer from "../../components/Footer.astro";
 import Talk from "../../components/Talk.astro";
 import MobilePagination from "../../components/MobilePagination.astro";
 import DesktopPagination from "../../components/DesktopPagination.astro";
-import {
-  getPagination,
-  getAllTalksSorted,
-  getPageFromCollection,
-  getTalksWithExcerpts,
-} from "../../lib/helpers";
+import { getPagination, getAllTalksSorted, getPageFromCollection, getTalksWithExcerpts } from "../../lib/helpers";
 
 const sortedTalks = await getAllTalksSorted();
 const totalTalks = sortedTalks.length;
@@ -20,11 +15,7 @@ const talksWithExcerpts = getTalksWithExcerpts(pageTalks);
 const { href } = Astro.url;
 ---
 
-<Layout
-  title="Public Speaking"
-  description="Speaking at events, meetups, and conferences"
-  url={href}
->
+<Layout title="Public Speaking" description="Speaking at events, meetups, and conferences" url={href}>
   <Header client:load />
 
   <div class="container mx-auto px-4 py-8 sm:px-6 md:py-12 lg:px-8 xl:max-w-7xl">
@@ -40,21 +31,19 @@ const { href } = Astro.url;
     <!-- Talks  -->
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-8">
       {talksWithExcerpts.map(
-        ({ id, excerpt, data: { title, type, eventLink, date, event, video, image, slidesLink } }) => (
-          <Talk
-            id={id}
-            title={title}
-            type={type}
-            date={date}
-            event={event}
-            eventLink={eventLink}
-            video={video}
-            image={image}
-            slidesLink={slidesLink}
-          >
-            <p>{excerpt}...</p>
-          </Talk>
-        ),
+        ({ id, excerpt, data: { title, type, eventLink, date, event, video, image, slidesLink } }) => <Talk
+          id={id}
+          title={title}
+          type={type}
+          date={date}
+          event={event}
+          eventLink={eventLink}
+          video={video}
+          image={image}
+          slidesLink={slidesLink}
+        >
+          <p>{excerpt}...</p>
+        </Talk>,
       )}
     </div>
     <!-- END Talks  -->
@@ -62,18 +51,8 @@ const { href } = Astro.url;
     <!-- Pagination -->
     <div class="grow mt-10 pt-6">
       <div class="text-center dark:text-gray-100">
-        <MobilePagination
-          currentPage={currentPage}
-          noOfPages={noOfPages}
-          totalPosts={totalTalks}
-          basePath="/talks"
-        />
-        <DesktopPagination
-          currentPage={currentPage}
-          noOfPages={noOfPages}
-          totalPosts={totalTalks}
-          basePath="/talks"
-        />
+        <MobilePagination currentPage={currentPage} noOfPages={noOfPages} totalPosts={totalTalks} basePath="/talks" />
+        <DesktopPagination currentPage={currentPage} noOfPages={noOfPages} totalPosts={totalTalks} basePath="/talks" />
       </div>
     </div>
     <!-- END Pagination -->
