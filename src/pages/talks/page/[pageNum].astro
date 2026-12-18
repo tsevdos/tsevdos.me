@@ -79,18 +79,8 @@ const { currentPage, noOfPages } = getPagination(pageNumInt, totalTalks);
     <!-- Pagination -->
     <div class="grow mt-10 pt-6">
       <div class="text-center dark:text-gray-100">
-        <MobilePagination
-          currentPage={currentPage}
-          noOfPages={noOfPages}
-          totalPosts={totalTalks}
-          basePath="/talks"
-        />
-        <DesktopPagination
-          currentPage={currentPage}
-          noOfPages={noOfPages}
-          totalPosts={totalTalks}
-          basePath="/talks"
-        />
+        <MobilePagination currentPage={currentPage} noOfPages={noOfPages} totalPosts={totalTalks} basePath="/talks" />
+        <DesktopPagination currentPage={currentPage} noOfPages={noOfPages} totalPosts={totalTalks} basePath="/talks" />
       </div>
     </div>
     <!-- END Pagination -->

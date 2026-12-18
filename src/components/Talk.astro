@@ -5,32 +5,29 @@ import { type CollectionEntry } from "astro:content";
 
 type TalkProps = CollectionEntry<"talks">["data"] & { id: string };
 
-const { id, video, image, title, type, date, eventLink, event, slidesLink } =
-  Astro.props as TalkProps;
+const { id, video, image, title, type, date, eventLink, event, slidesLink } = Astro.props as TalkProps;
 ---
 
 <article class="flex flex-col overflow-hidden rounded-lg bg-white shadow-md dark:bg-gray-800">
   <div class="grow">
-    <a href={`/talks/${id}`} class="relative block overflow-hidden" style="padding-top: 56.25%;">
-      {
-        video ? (
-          <img
-            src={`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`}
+    <a href={`/talks/${id}`} class="relative block overflow-hidden" style="padding-top: 56.25%">
+      {video ? (
+        <img
+          src={`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`}
+          alt={title}
+          class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+          loading="lazy"
+        />
+      ) : (
+        image && (
+          <Image
+            src={getTalkImage(image, true)}
             alt={title}
             class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-300"
             loading="lazy"
           />
-        ) : (
-          image && (
-            <Image
-              src={getTalkImage(image, true)}
-              alt={title}
-              class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-              loading="lazy"
-            />
-          )
         )
-      }
+      )}
     </a>
     <div class="p-6">
       <p class="mb-2">
@@ -61,30 +58,28 @@ const { id, video, image, title, type, date, eventLink, event, slidesLink } =
     </div>
   </div>
   <div class="p-6 flex flex-row-reverse gap-4">
-    {
-      video && (
-        <a
-          href={`https://www.youtube.com/watch?v=${video.videoId}`}
-          target="_blank"
-          rel="noreferrer"
-          class="group inline-flex items-center justify-center gap-2 rounded-lg border border-blue-700 bg-blue-700 px-7 py-3.5 text-sm font-semibold text-white hover:border-blue-600 hover:bg-blue-600 hover:text-white focus:ring focus:ring-blue-400/50 active:border-blue-700 active:bg-blue-700 dark:focus:ring-blue-400/90"
+    {video && (
+      <a
+        href={`https://www.youtube.com/watch?v=${video.videoId}`}
+        target="_blank"
+        rel="noreferrer"
+        class="group inline-flex items-center justify-center gap-2 rounded-lg border border-blue-700 bg-blue-700 px-7 py-3.5 text-sm font-semibold text-white hover:border-blue-600 hover:bg-blue-600 hover:text-white focus:ring focus:ring-blue-400/50 active:border-blue-700 active:bg-blue-700 dark:focus:ring-blue-400/90"
+      >
+        <span>YouTube Video</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          class="hi-micro hi-play-circle inline-block size-4"
         >
-          <span>YouTube Video</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 16 16"
-            fill="currentColor"
-            class="hi-micro hi-play-circle inline-block size-4"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.847-9.766A.75.75 0 0 0 6 5.866v4.268a.75.75 0 0 0 1.153.633l3.353-2.134a.75.75 0 0 0 0-1.266L7.153 5.234Z"
-              clip-rule="evenodd"
-            ></path>
-          </svg>
-        </a>
-      )
-    }
+          <path
+            fill-rule="evenodd"
+            d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.847-9.766A.75.75 0 0 0 6 5.866v4.268a.75.75 0 0 0 1.153.633l3.353-2.134a.75.75 0 0 0 0-1.266L7.153 5.234Z"
+            clip-rule="evenodd"
+          ></path>
+        </svg>
+      </a>
+    )}
     {slidesLink && (
       <a
         href={slidesLink}
